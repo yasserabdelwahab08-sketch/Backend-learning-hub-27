@@ -1,8 +1,15 @@
 import mongoose from "mongoose";
 
 export const connectDB = async (): Promise<void> => {
-  // TODO: read process.env.MONGO_URI
-  // TODO: connect with mongoose, log success
-  // TODO: on failure log the error and exit the process (process.exit(1))
-  throw new Error("Not implemented");
+
+  try {
+    await mongoose.connect(process.env.MONGO_URL as string)
+    console.log("connected to mongo")
+  } catch (err) {
+
+    console.error(err)
+    process.exit(1)
+  }
+
+  //throw new Error("Not implemented");
 };
